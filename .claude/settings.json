@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(./scripts/check.sh)",
+      "Bash(nix fmt)",
+      "Bash(nix eval:*)",
+      "Bash(nix flake check:*)",
+      "Bash(nix flake show:*)",
+      "Bash(nix flake metadata:*)",
+      "Bash(nix build --dry-run:*)",
+      "Bash(nix search:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": [
+      "Bash(sudo:*)",
+      "Bash(nixos-rebuild:*)",
+      "Bash(nh os:*)",
+      "Bash(nh home:*)",
+      "Bash(nh clean:*)",
+      "Bash(home-manager switch:*)",
+      "Bash(nix run home-manager:*)",
+      "Bash(nix-collect-garbage:*)",
+      "Bash(nix flake update:*)",
+      "Bash(rebuild)",
+      "Bash(upgrade)",
+      "Bash(git push:*)",
+      "Read(~/.ssh/**)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.config/gh/**)",
+      "Read(**/.env)",
+      "Read(**/*.age)"
+    ]
+  }
+}

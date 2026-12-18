@@ -1,0 +1,53 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Settings for one machine. ./setup.sh writes a copy of this file to
+#  hosts/<your-hostname>/settings.toml with your answers filled in.
+#
+#  Leave out anything you do not want to change: the defaults are in
+#  lib/defaults.nix and every setting is explained in docs/settings.md.
+#  After editing, apply with:  rebuild
+# ─────────────────────────────────────────────────────────────────────────────
+
+[user]
+username = "alex"                     # your login name (lowercase, no spaces)
+fullName = "Alex Example"             # used for git commits
+email    = "alex@example.com"         # used for git commits
+configDir = "/home/alex/nixconf"      # where you cloned this repository
+
+[system]
+kind        = "nixos"                 # "nixos", or "home" for Home Manager on Ubuntu/Fedora/WSL
+hostname    = "example"
+timezone    = "Europe/Berlin"         # `timedatectl list-timezones`
+locale      = "en_US.UTF-8"
+keyboardLayout  = "us"                # several: "us,de" (Alt+Shift switches)
+keyboardVariant = ""
+stateVersion = "26.05"                # the NixOS version you FIRST installed; never change it
+boot        = "uefi"                  # "uefi" or "bios"
+gpu         = "intel"                 # "amd", "nvidia", "intel" or "none" (virtual machine)
+laptop      = false                   # adds battery + brightness to the bar, suspends when idle
+
+# Only for gpu = "nvidia":
+# [system.nvidia]
+# open  = true                        # false for GPUs older than GTX 16xx / RTX 20xx
+# prime = true                        # laptop with integrated + NVIDIA GPU
+# intelBusId  = "PCI:0:2:0"           # from `lspci | grep -E 'VGA|3D'`
+# nvidiaBusId = "PCI:1:0:0"
+
+[desktop]
+environment = "hyprland"              # "hyprland", "gnome" or "none" (server)
+browser     = "firefox"               # "firefox", "brave", "google-chrome" or "chromium"
+theme       = "tokyo-night-dark"      # any name from https://tinted-theming.github.io/tinted-gallery/
+wallpaper   = "assets/wallpaper.png"  # put your own image in assets/ and `git add` it
+
+[features]
+ai           = true                   # Claude Code (`claude` in a terminal)
+aiExtras     = []                     # any of "codex", "opencode", "github-copilot-cli", "aider-chat"
+localLLM     = false                  # Ollama on your GPU: `ollama run llama3.2`
+videoEditing = true                   # Kdenlive, OBS Studio, Audacity
+docker       = true
+vscode       = false
+languages    = ["python", "node"]     # any of "python", "node", "go", "rust"
+
+[packages]
+# Any name from https://search.nixos.org/packages
+system = []
+home   = ["obsidian"]                 # e.g. "telegram-desktop", "spotify", "gimp", "libreoffice"

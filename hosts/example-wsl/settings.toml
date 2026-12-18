@@ -1,0 +1,17 @@
+# Example of a Home Manager-only setup: your shell, Neovim, git and AI tools on
+# Ubuntu, Fedora, Arch or WSL. Nothing system-wide changes.
+# Apply the first time with:
+#   nix run home-manager -- switch --flake ~/nixconf#<this folder's name> -b backup
+
+[user]
+username = "alex"
+fullName = "Alex Example"
+email = "alex@example.com"
+homeDirectory = "/home/alex"
+configDir = "/home/alex/nixconf"
+
+[system]
+kind = "home"
+
+[features]
+languages = ["python", "node", "go"]

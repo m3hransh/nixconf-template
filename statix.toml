@@ -1,0 +1,4 @@
+disabled = [
+  # `services.a.enable = true;` on separate lines reads better for learners than nested sets.
+  "repeated_keys",
+]
